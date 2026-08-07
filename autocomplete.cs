@@ -233,7 +233,14 @@ namespace txtgen
                 }
                 else if (!char.IsControl(key.KeyChar))
                 {
-                    buffer += key.KeyChar;
+                    /// i did it so it may not work with rest
+                    char number = key.KeyChar;
+                    if (key.KeyChar == ' ')
+                    {
+                        number = '_';
+                        
+                    }
+                    buffer += number;
                     filtered = FilterAndRank(options, buffer);
                     selectedIndex = 0;
                     scrollOffset = 0;
